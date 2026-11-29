@@ -123,11 +123,6 @@ int main()
                 estado_jogo = PLACAR;
             }
 
-            else if (IsKeyPressed(KEY_L))
-            {
-                estado_jogo = VITORIA;
-            }
-
             break;
         case GAME:
             if (IsKeyPressed(KEY_TAB))
