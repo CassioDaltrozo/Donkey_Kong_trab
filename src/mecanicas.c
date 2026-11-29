@@ -304,7 +304,7 @@ void banana_macaco(Monkey *monkey, float time, PlayerSettings *player, Banana ba
                     if (player->estado_player != ATTACKING)
                     {
                         player->vidas--;
-                        player->position.x = 0;
+                        player->position = player->origem;
                         PlaySound(somMorte);
                     }
                 }

@@ -14,6 +14,14 @@ typedef enum AnimationType
     ONESHOT = 2,
 } AnimationType;
 
+typedef enum PlayerState
+{
+    IDLE,
+    RUNNING,
+    JUMPING,
+    ATTACKING
+} PlayerState;
+
 typedef struct Animation
 {
     int first_frame;
@@ -25,9 +33,11 @@ typedef struct Animation
     AnimationType type;
 } Animation;
 
-// ASSINA FUNCOES DE ANIMACAO DE SPRITE
+// UPDATE DE ANIMACAO
 void animation_update(Animation *self);
+// RESETA ANIMACAO PARA TROCA
 void reset_animation(Animation *self);
+// RETORNA FRAME 256X256 DO SPRITE
 Rectangle animation_frame(Animation *self, int num_frames_per_row);
 
 #endif

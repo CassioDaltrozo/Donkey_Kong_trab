@@ -54,6 +54,7 @@ void posicoes_mapa(PlayerSettings *player, Enemy exams[], int *inim_qntd, char m
             if (mapa[i][j] == 'P')
             {
                 player->position = (Vector2){j * TAM_TILE, i * TAM_TILE};
+                player->origem = (Vector2){j * TAM_TILE, i * TAM_TILE};
                 mapa[i][j] = ' ';
             }
             else if (mapa[i][j] == 'E')
@@ -83,7 +84,6 @@ void posicoes_mapa(PlayerSettings *player, Enemy exams[], int *inim_qntd, char m
             else if (mapa[i][j] == 'F')
             {
                 ru->hitbox = (Rectangle){j * TAM_TILE, i * TAM_TILE, RENDER_SIZE, RENDER_SIZE};
-                ru->linha_ru = i;
             }
         }
     }

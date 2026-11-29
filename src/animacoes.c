@@ -47,13 +47,13 @@ void animation_update(Animation *self)
     }
 }
 
-// RETORNO DO FRAME DA PNG PARA DESENHO
+// RETORNO DO FRAME DA PNG (256x256)
 Rectangle animation_frame(Animation *self, int num_frames_per_row)
 {
-    float x = (float)(self->current_frame % num_frames_per_row) * 256.0f;
-    float y = (float)(self->current_frame / num_frames_per_row) * 256.0f;
+    float x = (float)(self->current_frame % num_frames_per_row) * FRAME_WIDTH;
+    float y = (float)(self->current_frame / num_frames_per_row) * FRAME_HEIGHT;
 
-    return (Rectangle){.x = x, .y = y, .width = 256.0f, .height = 256.0f};
+    return (Rectangle){.x = x, .y = y, .width = FRAME_WIDTH, .height = FRAME_HEIGHT};
 }
 
 // RESET PARA PERMANENCIA
