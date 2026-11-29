@@ -4,14 +4,15 @@
 #include "raylib.h"
 #include "settings.h"
 
-// Tamanho visual e de colisão no ecrã (igual ao bloquinho (tile) do mapa: 32x32)
-#define RENDER_SIZE 32.0f
-#define TAM_TILE 32.0f
-#define COLUNAS 30
-
+// LOGICA E POSICAO DO PLAYER
 void update_player(PlayerSettings *player, GameSettings settings, Sound som,  float time);
+// LOGICA E POSICAO DO INIMIGO
 void update_inimigo(Enemy *inimigo, GameSettings settings, float time, char mapa[LINHAS][COLUNAS]);
-void desenha_mapa(char mapa[LINHAS][COLUNAS], Texture2D chao, Texture2D escada, Texture2D ru);
+// COLISOES DO PLAYER E INIMIGO NO MAPA
 void checa_colisoes(char mapa[LINHAS][COLUNAS], PlayerSettings *player, Enemy inimigos[], int qnt_inim);
+// LOGICA DO MACACO E BANANAS
+void banana_macaco(Monkey *monkey, float time, PlayerSettings *player, Banana bananas[], char mapa[LINHAS][COLUNAS], Sound somMorte);
+// FUNCAO QUE MAPEIA CHAO
+int achaChao(char mapa[LINHAS][COLUNAS], int col, int linha_inicial, int max_descida);
 
 #endif

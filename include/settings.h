@@ -2,16 +2,8 @@
 #define CONFIGURACOES_H
 
 #include "raylib.h"
-
-#define LINHAS 30
-#define COLUNAS 30
-#define MAX_BANANAS 5
-
-// Tamanho visual e de colisão no ecrã (igual ao bloquinho (tile) do mapa: 32x32)
-#define TAM_TILE 32.0f
-#define RENDER_SIZE 32.0f
-
-#define MAX_INIM 10
+#include "animacoes.h"
+#include "constantes.h"
 
 // BASE DE DADOS DE CONFIGURACOES DO JOGO, DO JOGADOR, DO INIMIGO, E DAS ANIMAÇOES
 
@@ -28,32 +20,23 @@ typedef enum GameState
     MENU,
     GAME,
     PAUSE,
+    PLACAR,
+    VITORIA,
 } GameState;
 
-typedef enum Direction
-{
-    LEFT = -1,
-    RIGHT = 1,
-} Direction;
-
-typedef enum PlayerState
-{
-    IDLE,
-    RUNNING,
-    JUMPING,
-    ATTACKING
-} PlayerState;
 typedef struct PlayerSettings
 {
     float speed;
     float jump_force;
     Vector2 velocity;
     Vector2 position;
+    Vector2 origem;
     Rectangle hitbox;
     bool is_grounded;
     bool alive;
     Direction direcao;
     PlayerState estado_player;
+    int vidas;
 
 } PlayerSettings;
 
@@ -90,36 +73,14 @@ typedef struct Monkey
 typedef struct Ru
 {
     Rectangle hitbox;
-    int linha_ru;
 } Ru;
 
-typedef enum AnimationType
-{
-    REPEATING = 1,
-    ONESHOT = 2,
-} AnimationType;
-
-typedef struct Animation
-{
-    int first_frame;
-    int last_frame;
-    int current_frame;
-    int step;
-    float speed;
-    float duration_left;
-    AnimationType type;
-} Animation;
-
-// ASSINA FUNCOES DE ANIMACAO DE SPRITE
-void animation_update(Animation *self);
-void reset_animation(Animation *self);
-Rectangle animation_frame(Animation *self, int num_frames_per_row);
-
-// ASSINA FUNCAO QUE CARREGA O MAPA
+// FUNCAO QUE CARREGA O MAPA
 int carregaMapa(char nomeArquivo[], char mapa[LINHAS][COLUNAS]);
+// FUNCAO QUE CARREGA ENTIDADES NO MAPA
 void posicoes_mapa(PlayerSettings *player, Enemy exams[], int *inim_qntd, char mapa[LINHAS][COLUNAS], Monkey *monkey, Ru *ru);
+// FUNCAO QUE DESENHA MAPA
+void desenha_mapa(char mapa[LINHAS][COLUNAS], Texture2D chao, Texture2D escada, Texture2D ru);
 
-// ASSINA FUNCAO QUE PROCURA O CHAO EM UMA COLUNA DO MAPA
-int achaChao(char mapa[LINHAS][COLUNAS], int col, int linha_inicial, int max_descida);
 
 #endif
