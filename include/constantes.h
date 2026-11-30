@@ -14,7 +14,7 @@
 #define RENDER_SIZE 32.0f
 
 // Força do pulo para subir escada e para desce-la
-#define SUBIR_ESCADA -450.0f
+#define SUBIR_ESCADA -470.0f
 #define DESCER_ESCADA (2 * RENDER_SIZE)
 
 // Chance de 0 a 100 do inimigo usar a escada

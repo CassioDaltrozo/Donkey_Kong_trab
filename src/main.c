@@ -7,6 +7,7 @@
 
 int main()
 {
+
     // DEFINE VARIAVEIS INICIAIS E MAPA
     char mapa[LINHAS][COLUNAS], caminho[50];
     int inim_qntd = 0, fase = 1;
@@ -32,8 +33,8 @@ int main()
 
     // DEFINICAO E ESTADO INICIAL DO PLAYER
     PlayerSettings player = {
-        .speed = 100.0f,
-        .jump_force = -380.0f,
+        .speed = 150.0f,
+        .jump_force = -260.0f,
         .direcao = RIGHT,
     };
 
@@ -64,6 +65,7 @@ int main()
     // INICIALIZAÇÃO DA JANELA, AUDIO, FPS E TEXTURAS
     InitWindow(settings.screen_width, settings.screen_height, "Donkey Kong do RU");
     InitAudioDevice();
+
     SetTargetFPS(settings.target_fps);
 
     Texture2D pause_text = LoadTexture("assets/menus/cara.png");
@@ -205,6 +207,7 @@ int main()
                     else
                     {
                         inim_qntd = 0;
+                        player.position = player.origem;
                         posicoes_mapa(&player, goblins, &inim_qntd, mapa, &monkey, &ru);
                     }
                 }

@@ -182,7 +182,7 @@ void checa_colisoes(char mapa[LINHAS][COLUNAS], PlayerSettings *player, Enemy in
                     // subindo escada com player->no s
                     if (mapa[i][j] == 'S')
                     {
-                        if (CheckCollisionRecs(player->hitbox, tileRect))
+                        if (CheckCollisionPointRec((Vector2){(player->position.x + RENDER_SIZE / 2.0f), (player->position.y + RENDER_SIZE / 2.0f) }, tileRect))
                         {
                             if ((IsKeyPressed(KEY_W) || IsKeyPressed(KEY_UP)) && player->velocity.x == 0)
                             {
@@ -196,12 +196,22 @@ void checa_colisoes(char mapa[LINHAS][COLUNAS], PlayerSettings *player, Enemy in
                     // descendo escada com player->no d
                     if (mapa[i][j] == 'D')
                     {
-                        if (CheckCollisionRecs(player->hitbox, tileRect))
+                        if (CheckCollisionPointRec((Vector2){(player->position.x + RENDER_SIZE / 2.0f), (player->position.y + RENDER_SIZE / 2.0f) }, tileRect))
                         {
                             if ((IsKeyDown(KEY_S) || IsKeyDown(KEY_DOWN)) && player->velocity.x == 0)
                             {
                                 player->position.y += DESCER_ESCADA;
+                                player->is_grounded = false;
                                 player->estado_player = JUMPING;
+                            }
+                            else
+                            {
+                                if (player->velocity.y >= 0)
+                                {
+                                    player->position.y = (i * TAM_TILE);
+                                    player->velocity.y = 0.0f;
+                                    player->is_grounded = true;
+                                }
                             }
                         }
                     }
