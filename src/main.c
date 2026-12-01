@@ -30,7 +30,6 @@ int main()
     };
     GameState estado_jogo = MENU;
 
-
     // DEFINICAO E ESTADO INICIAL DO PLAYER
     PlayerSettings player = {
         .speed = 150.0f,
@@ -130,7 +129,7 @@ int main()
             if (IsKeyPressed(KEY_TAB))
                 estado_jogo = PAUSE;
 
-            if(!IsMusicStreamPlaying(musiquinhaTeste))
+            if (!IsMusicStreamPlaying(musiquinhaTeste))
                 PlayMusicStream(musiquinhaTeste);
 
             UpdateMusicStream(musiquinhaTeste);
@@ -155,21 +154,21 @@ int main()
                 // TESTA SE O JOGADOR PERDE VIDA
                 for (int i = 0; i < inim_qntd; i++)
                 {
-                if (CheckCollisionRecs(player.hitbox, goblins[i].hitbox))
-                {
-                    if (player.estado_player == ATTACKING)
+                    if (CheckCollisionRecs(player.hitbox, goblins[i].hitbox))
                     {
-                        goblins[i].alive = false;
-                        inim_qntd--;
-                        PlaySound(somMorte);
+                        if (player.estado_player == ATTACKING)
+                        {
+                            goblins[i].alive = false;
+                            inim_qntd--;
+                            PlaySound(somMorte);
+                        }
+                        else
+                        {
+                            player.vidas--;
+                            player.position = player.origem;
+                            PlaySound(somMorte);
+                        }
                     }
-                    else
-                    {
-                        player.vidas--;
-                        player.position = player.origem;
-                        PlaySound(somMorte);
-                    }
-                }
                 }
 
                 if (CheckCollisionRecs(player.hitbox, monkey.hitbox))
@@ -180,7 +179,7 @@ int main()
                     PlaySound(somMorte);
                 }
 
-                // TESTA SE O JOGADOR PASSOU DE FASE (colidiu com o ru) 
+                // TESTA SE O JOGADOR PASSOU DE FASE (colidiu com o ru)
                 if (CheckCollisionRecs(player.hitbox, ru.hitbox))
                 {
                     pontuacao += (float)bonus_tempo(tempo_fase);
@@ -225,9 +224,10 @@ int main()
             checa_colisoes(mapa, &player, goblins, inim_qntd);
 
             // CASO DE FIM DE JOGO
-            if (player.vidas == 0){
+            if (player.vidas <= 0)
+            {
                 player.alive = false;
-                if(IsKeyPressed(KEY_Q))
+                if (IsKeyPressed(KEY_Q))
                     estado_jogo = MENU;
             }
 
@@ -263,7 +263,7 @@ int main()
             break;
 
         case PAUSE:
-            //logica do pause
+            // logica do pause
             if (IsKeyPressed(KEY_ENTER))
                 estado_jogo = GAME;
             else if (IsKeyPressed(KEY_Q))
@@ -283,7 +283,7 @@ int main()
         case VITORIA:
             UpdateMusicStream(musiquinhaMenu);
 
-            //LOGICA COMPLETA DA INSERCAO DO NICKNAME NO PLACAR
+            // LOGICA COMPLETA DA INSERCAO DO NICKNAME NO PLACAR
             int tecla = GetCharPressed();
             if (entrou_placar == true)
             {
@@ -356,7 +356,7 @@ int main()
 
                 // DESENHA O PLAYER E HITBOX PARA TESTES
                 DrawTexturePro(player_text, player_frame, desenho_player, origem, rotacao, WHITE);
-                //DrawRectangleLines((int)player.hitbox.x, (int)player.hitbox.y, (int)player.hitbox.width, (int)player.hitbox.height, GREEN);
+                // DrawRectangleLines((int)player.hitbox.x, (int)player.hitbox.y, (int)player.hitbox.width, (int)player.hitbox.height, GREEN);
             }
             else
             {
@@ -383,7 +383,7 @@ int main()
 
                     // DESENHA O INIMIGO E HITBOX PARA TESTES
                     DrawTexturePro(exam_text, exam_frame, desenho_exam, origem, rotacao, WHITE);
-                    //DrawRectangleLines((int)exams[i].hitbox.x, (int)exams[i].hitbox.y, (int)exams[i].hitbox.width, (int)exams[i].hitbox.height, RED);
+                    // DrawRectangleLines((int)exams[i].hitbox.x, (int)exams[i].hitbox.y, (int)exams[i].hitbox.width, (int)exams[i].hitbox.height, RED);
                 }
             }
 
@@ -398,7 +398,7 @@ int main()
                 if (bananas[i].active)
                 {
                     DrawEllipse((int)(bananas[i].position.x + BANANA_LARGURA / 2.0f), (int)(bananas[i].position.y + BANANA_ALTURA / 2.0f), 8, 4, YELLOW);
-                    //DrawRectangleLines((int)bananas[i].position.x, (int)bananas[i].position.y, (int)BANANA_LARGURA, (int)BANANA_ALTURA, RED);
+                    // DrawRectangleLines((int)bananas[i].position.x, (int)bananas[i].position.y, (int)BANANA_LARGURA, (int)BANANA_ALTURA, RED);
                 }
             }
 
