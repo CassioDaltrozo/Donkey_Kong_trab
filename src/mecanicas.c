@@ -315,6 +315,8 @@ void banana_macaco(Monkey *monkey, float time, PlayerSettings *player, Banana ba
                     {
                         player->vidas--;
                         player->position = player->origem;
+                        //bug corrigido(jogador nasce em lugar aleatorio)
+                        player->hitbox = (Rectangle){player->origem.x, player->origem.y, RENDER_SIZE, RENDER_SIZE};
                         PlaySound(somMorte);
                     }
                 }

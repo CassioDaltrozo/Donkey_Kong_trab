@@ -87,9 +87,6 @@ int main()
     // LOOP PRINCIPAL
     while (!WindowShouldClose())
     {
-        // Hitboxes proporcionais ao tamanho de 32x32
-        player.hitbox = (Rectangle){player.position.x, player.position.y, RENDER_SIZE, RENDER_SIZE};
-
         // SWITCH 1: JOGO
         switch (estado_jogo)
         {
@@ -207,6 +204,8 @@ int main()
                     {
                         inim_qntd = 0;
                         player.position = player.origem;
+                        //bug corrigido(jogador nasce em lugar aleatorio)
+                        player.hitbox = (Rectangle){player.position.x, player.position.y, RENDER_SIZE, RENDER_SIZE};
                         posicoes_mapa(&player, goblins, &inim_qntd, mapa, &monkey, &ru);
                     }
                 }
@@ -222,6 +221,7 @@ int main()
                 goblins[i].hitbox = (Rectangle){goblins[i].position.x, goblins[i].position.y, RENDER_SIZE, RENDER_SIZE};
             }
             checa_colisoes(mapa, &player, goblins, inim_qntd);
+            player.hitbox = (Rectangle){player.position.x, player.position.y, RENDER_SIZE, RENDER_SIZE};
 
             // CASO DE FIM DE JOGO
             if (player.vidas <= 0)
