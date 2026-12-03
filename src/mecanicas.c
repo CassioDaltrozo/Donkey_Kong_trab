@@ -173,7 +173,7 @@ void checa_colisoes(char mapa[LINHAS][COLUNAS], PlayerSettings *player, Enemy in
                     // bug aleatorio do player->corrigido
                     if (mapa[i][j] == ' ')
                     {
-                        if (CheckCollisionRecs(player->hitbox, tileRect) && player->velocity.y == 0)
+                        if (CheckCollisionPointRec((Vector2){player->position.x + RENDER_SIZE / 2.0f, player->position.y + RENDER_SIZE}, tileRect) && player->velocity.y == 0)
                         {
                             player->is_grounded = false;
                         }
