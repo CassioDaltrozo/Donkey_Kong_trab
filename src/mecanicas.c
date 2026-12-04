@@ -144,8 +144,8 @@ void checa_colisoes(char mapa[LINHAS][COLUNAS], PlayerSettings *player, Enemy in
 
                     if (mapa[i][j] == 'Z')
                     {
-                        // COLISAO DO PLAYER COM O CHAO
-                        if (CheckCollisionRecs(player->hitbox, tileRect))
+                        // COLISAO DO PLAYER COM O CHAO (PÉS DO PLAYER)
+                        if (CheckCollisionPointRec((Vector2){player->position.x + RENDER_SIZE / 2.0f, player->position.y + RENDER_SIZE}, tileRect))
                         {
                             if (player->velocity.y >= 0)
                             {
@@ -153,6 +153,12 @@ void checa_colisoes(char mapa[LINHAS][COLUNAS], PlayerSettings *player, Enemy in
                                 player->velocity.y = 0.0f;
                                 player->is_grounded = true;
                             }
+                        } // COLISAO DO PLAYER COM O CHAO (CABEÇA DO PLAYER)
+                        if (CheckCollisionPointRec((Vector2){player->position.x + RENDER_SIZE / 2.0f, player->position.y}, tileRect))
+                        {
+                                player->position.y = (i * TAM_TILE) + RENDER_SIZE;
+                                player->velocity.y = 50.0f;
+                                player->is_grounded = false;
                         }
 
                         // COLISAO DO INIMIGO COM O CHAO
@@ -170,7 +176,7 @@ void checa_colisoes(char mapa[LINHAS][COLUNAS], PlayerSettings *player, Enemy in
                                 inimigos[e].is_grounded = false;
                         }
                     }
-                    // bug aleatorio do player->corrigido
+                    // bug do player->corrigido
                     if (mapa[i][j] == ' ')
                     {
                         if (CheckCollisionPointRec((Vector2){player->position.x + RENDER_SIZE / 2.0f, player->position.y + RENDER_SIZE}, tileRect) && player->velocity.y == 0)
@@ -196,23 +202,22 @@ void checa_colisoes(char mapa[LINHAS][COLUNAS], PlayerSettings *player, Enemy in
                     // descendo escada com player->no d
                     if (mapa[i][j] == 'D')
                     {
-                        if (CheckCollisionPointRec((Vector2){(player->position.x + RENDER_SIZE / 2.0f), (player->position.y + RENDER_SIZE / 2.0f) }, tileRect))
+                        if (CheckCollisionPointRec((Vector2){(player->position.x + RENDER_SIZE / 2.0f), (player->position.y) }, tileRect))
                         {
-                            if ((IsKeyDown(KEY_S) || IsKeyDown(KEY_DOWN)) && player->velocity.x == 0)
+                            if ((IsKeyDown(KEY_S) || IsKeyDown(KEY_DOWN)) && player->velocity.x == 0) // DESCER ESCADA
                             {
                                 player->position.y += DESCER_ESCADA;
                                 player->is_grounded = false;
                                 player->estado_player = JUMPING;
                             }
-                            else
-                            {
-                                if (player->velocity.y >= 0)
+                            else if (player->velocity.y >= 0) // PLAYER AO CHAO
                                 {
                                     player->position.y = (i * TAM_TILE);
                                     player->velocity.y = 0.0f;
                                     player->is_grounded = true;
                                 }
-                            }
+                            else  // CASO O JOGADOR TOQUE COM A CABEÇA NO 'D', GANHA BONUS NO EIXO Y
+                                player->position.y -= RENDER_SIZE - 25;
                         }
                     }
                 }
