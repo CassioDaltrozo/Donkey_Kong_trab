@@ -33,7 +33,7 @@ int main()
     // DEFINICAO E ESTADO INICIAL DO PLAYER
     PlayerSettings player = {
         .speed = 150.0f,
-        .jump_force = -260.0f,
+        .jump_force = -270.0f,
         .direcao = RIGHT,
     };
 
@@ -71,7 +71,7 @@ int main()
     Texture2D menu_text = LoadTexture("assets/menus/tema_de_fundo.png");
     Texture2D player_text = LoadTexture("assets/jogador/jogador.png");
     Texture2D ladder_text = LoadTexture("assets/mapa/escada2.png");
-    Texture2D exam_text = LoadTexture("assets/inimigos/inimigoteste.png");
+    Texture2D goblin_text = LoadTexture("assets/inimigos/goblin.png");
     Texture2D macaco_text = LoadTexture("assets/inimigos/macaco.png");
     Texture2D grama_text = LoadTexture("assets/mapa/grama2.png");
     Texture2D ru_text = LoadTexture("assets/mapa/ru.png");
@@ -112,7 +112,7 @@ int main()
                 }
                 sprintf(caminho, "maps/mapa%d.txt", fase);
 
-                carregaMapa(caminho, mapa);
+                carrega_mapa(caminho, mapa);
 
                 posicoes_mapa(&player, goblins, &inim_qntd, mapa, &monkey, &ru);
             }
@@ -153,18 +153,18 @@ int main()
                 {
                     if (CheckCollisionRecs(player.hitbox, goblins[i].hitbox))
                     {
+                        /*  LÓGICA DO ATAQUE COMENTADA DE ACORDO COM O ENUNCIADO DO TRABALHO
                         if (player.estado_player == ATTACKING)
-                        {
+                        {     
                             goblins[i].alive = false;
                             inim_qntd--;
                             PlaySound(somMorte);
                         }
                         else
-                        {
+                        {*/ 
                             player.vidas--;
                             player.position = player.origem;
                             PlaySound(somMorte);
-                        }
                     }
                 }
 
@@ -193,7 +193,7 @@ int main()
                     fase++;
                     sprintf(caminho, "maps/mapa%d.txt", fase);
 
-                    if (carregaMapa(caminho, mapa) == 0)
+                    if (carrega_mapa(caminho, mapa) == 0)
                     {
                         entrou_placar = entra_placar(placar, qtd_placar, (double)pontuacao);
                         nome[0] = '\0';
@@ -372,18 +372,18 @@ int main()
             {
                 if (goblins[i].alive)
                 {
-                    Rectangle exam_frame = animation_frame(&anim_goblin, 4);
-                    Rectangle desenho_exam = {goblins[i].position.x, goblins[i].position.y, RENDER_SIZE, RENDER_SIZE};
+                    Rectangle goblin_frame = animation_frame(&anim_goblin, 4);
+                    Rectangle desenho_goblin = {goblins[i].position.x, goblins[i].position.y, RENDER_SIZE, RENDER_SIZE};
 
                     // ATUALIZA DIRECAO DO INIMIGO NA SPRITE(inverte)
                     if (goblins[i].direcao == LEFT)
                     {
-                        exam_frame.width = -exam_frame.width;
+                        goblin_frame.width = -goblin_frame.width;
                     }
 
                     // DESENHA O INIMIGO E HITBOX PARA TESTES
-                    DrawTexturePro(exam_text, exam_frame, desenho_exam, origem, rotacao, WHITE);
-                    // DrawRectangleLines((int)exams[i].hitbox.x, (int)exams[i].hitbox.y, (int)exams[i].hitbox.width, (int)exams[i].hitbox.height, RED);
+                    DrawTexturePro(goblin_text, goblin_frame, desenho_goblin, origem, rotacao, WHITE);
+                    // DrawRectangleLines((int)goblins[i].hitbox.x, (int)goblins[i].hitbox.y, (int)goblins[i].hitbox.width, (int)goblins[i].hitbox.height, RED);
                 }
             }
 
@@ -413,7 +413,8 @@ int main()
             ClearBackground(LIGHTGRAY);
             DrawTexture(pause_text, 500.0f, 500.0f, LIGHTGRAY);
             DrawText("JOGO PAUSADO", 100, 150, 100, DARKBROWN);
-            DrawText("Aperte ENTER ou Q Para Sair", 100, 300, 50, DARKBROWN);
+            DrawText("Aperte ENTER (continuar) ou Q Para Menu", 110, 300, 35, DARKBROWN);
+            DrawText("ESC para sair", 350, 400, 40, DARKBROWN);
             break;
 
         case PLACAR:
@@ -466,7 +467,7 @@ int main()
     UnloadTexture(ladder_text);
     UnloadTexture(ceu_text);
     UnloadTexture(player_text);
-    UnloadTexture(exam_text);
+    UnloadTexture(goblin_text);
 
     CloseAudioDevice();
     CloseWindow();

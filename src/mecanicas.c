@@ -92,17 +92,17 @@ void update_inimigo(Enemy *inimigo, GameSettings settings, float time, char mapa
                     inimigo->cooldown -= time;
 
                 // Descobre em qual bloquinho do mapa está o centro do inimigo
-                int col_exam = (int)((inimigo->position.x + RENDER_SIZE / 2.0f) / TAM_TILE);
-                int lin_exam = (int)((inimigo->position.y + RENDER_SIZE / 2.0f) / TAM_TILE);
+                int col_inimigo = (int)((inimigo->position.x + RENDER_SIZE / 2.0f) / TAM_TILE);
+                int lin_inimigo = (int)((inimigo->position.y + RENDER_SIZE / 2.0f) / TAM_TILE);
 
                 // Lê o caractere do mapa nesse ponto, com cuidado para não sair da matriz
-                char tile_exam = ' ';
-                if (col_exam >= 0 && col_exam < COLUNAS && lin_exam >= 0 && lin_exam < LINHAS)
+                char tile_inimigo = ' ';
+                if (col_inimigo >= 0 && col_inimigo < COLUNAS && lin_inimigo >= 0 && lin_inimigo < LINHAS)
                 {
-                    tile_exam = mapa[lin_exam][col_exam];
+                    tile_inimigo = mapa[lin_inimigo][col_inimigo];
                 }
 
-                bool em_escada = (tile_exam == 'S' || tile_exam == 'D');
+                bool em_escada = (tile_inimigo == 'S' || tile_inimigo == 'D');
 
                 // Só sorteia quando está numa escada, nao estava no frame anterior
                 // (acabou de chegar), está no chão e a espera acabou
@@ -112,7 +112,7 @@ void update_inimigo(Enemy *inimigo, GameSettings settings, float time, char mapa
                     // Se for menor ou igual à chance ele usa a escada
                     if (GetRandomValue(1, 100) <= CHANCE_ESCADA)
                     {
-                        if (tile_exam == 'S')
+                        if (tile_inimigo == 'S')
                         {
                             // SUBIR: mesmo impulso do jogador
                             inimigo->velocity.y = SUBIR_ESCADA;
@@ -258,8 +258,8 @@ void banana_macaco(Monkey *monkey, float time, PlayerSettings *player, Banana ba
                     int coluna = (int)((alvo_x + RENDER_SIZE / 2.0f) / TAM_TILE);
                     int linha_jogador = (int)((player->position.y + RENDER_SIZE / 2.0f) / TAM_TILE);
 
-                    // PASSO 3: achar o chão nessa coluna, descendo no máximo 2 linhas.
-                    int linha_chao = achaChao(mapa, coluna, linha_jogador, 2);
+                    // achar o chão nessa coluna, descendo no máximo 2 linhas.
+                    int linha_chao = acha_chao(mapa, coluna, linha_jogador, 2);
 
                     // Posição X da banana: centralizada dentro do bloquinho
                     float banana_x = coluna * TAM_TILE + (TAM_TILE - BANANA_LARGURA) / 2.0f;
@@ -271,7 +271,7 @@ void banana_macaco(Monkey *monkey, float time, PlayerSettings *player, Banana ba
                     if (linha_chao == -1)
                         pode_jogar = false;
 
-                    // 3. a banana cairia em cima do jogador
+                    // 2. a banana cairia em cima do jogador
                     if (pode_jogar && fabsf(banana_x - player->position.x) < TAM_TILE)
                         pode_jogar = false;
 
@@ -328,7 +328,7 @@ void banana_macaco(Monkey *monkey, float time, PlayerSettings *player, Banana ba
             }
 }
 
-int achaChao(char mapa[LINHAS][COLUNAS], int col, int linha_inicial, int max_descida)
+int acha_chao(char mapa[LINHAS][COLUNAS], int col, int linha_inicial, int max_descida)
 {
     if (col < 0 || col >= COLUNAS)
     {

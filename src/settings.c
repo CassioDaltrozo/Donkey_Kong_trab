@@ -3,7 +3,7 @@
 #include <stdio.h>
 
 // FUNCAO CARREGA MAPA DEFINIDA
-int carregaMapa(char nomeArquivo[], char mapa[LINHAS][COLUNAS])
+int carrega_mapa(char nomeArquivo[], char mapa[LINHAS][COLUNAS])
 {
     FILE *arq;
     char linha[COLUNAS + 2];
@@ -45,7 +45,7 @@ int carregaMapa(char nomeArquivo[], char mapa[LINHAS][COLUNAS])
 }
 
 
-void posicoes_mapa(PlayerSettings *player, Enemy exams[], int *inim_qntd, char mapa[LINHAS][COLUNAS], Monkey *monkey, Ru *ru){
+void posicoes_mapa(PlayerSettings *player, Enemy inimigos[], int *inim_qntd, char mapa[LINHAS][COLUNAS], Monkey *monkey, Ru *ru){
     // Posicionamento inicial do player e do inimigo com base na matriz do mapa
     for (int i = 0; i < LINHAS; i++)
     {
@@ -59,7 +59,7 @@ void posicoes_mapa(PlayerSettings *player, Enemy exams[], int *inim_qntd, char m
             }
             else if (mapa[i][j] == 'E')
             {
-                exams[*inim_qntd] = (Enemy){
+                inimigos[*inim_qntd] = (Enemy){
                     .position = (Vector2){j * TAM_TILE, i * TAM_TILE},
                     .velocity = (Vector2){0.0f, 0.0f},
                     .speed = 90.0f,

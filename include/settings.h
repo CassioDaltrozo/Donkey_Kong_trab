@@ -76,9 +76,9 @@ typedef struct Ru
 } Ru;
 
 // FUNCAO QUE CARREGA O MAPA
-int carregaMapa(char nomeArquivo[], char mapa[LINHAS][COLUNAS]);
+int carrega_mapa(char nomeArquivo[], char mapa[LINHAS][COLUNAS]);
 // FUNCAO QUE CARREGA ENTIDADES NO MAPA
-void posicoes_mapa(PlayerSettings *player, Enemy exams[], int *inim_qntd, char mapa[LINHAS][COLUNAS], Monkey *monkey, Ru *ru);
+void posicoes_mapa(PlayerSettings *player, Enemy inimigos[], int *inim_qntd, char mapa[LINHAS][COLUNAS], Monkey *monkey, Ru *ru);
 // FUNCAO QUE DESENHA MAPA
 void desenha_mapa(char mapa[LINHAS][COLUNAS], Texture2D chao, Texture2D escada, Texture2D ru);
 

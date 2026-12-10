@@ -13,6 +13,6 @@ void checa_colisoes(char mapa[LINHAS][COLUNAS], PlayerSettings *player, Enemy in
 // LOGICA DO MACACO E BANANAS
 void banana_macaco(Monkey *monkey, float time, PlayerSettings *player, Banana bananas[], char mapa[LINHAS][COLUNAS], Sound somMorte);
 // FUNCAO QUE MAPEIA CHAO
-int achaChao(char mapa[LINHAS][COLUNAS], int col, int linha_inicial, int max_descida);
+int acha_chao(char mapa[LINHAS][COLUNAS], int col, int linha_inicial, int max_descida);
 
 #endif

@@ -9,7 +9,7 @@
   ZZZZZZZZHZZZZZZZZZZZHZZZZZZ 
           H           H       
           H           H       
-    D     S           S  E  D 
+    D E   S           S  E  D 
 ZZZZHZZZZZZZZZZ    ZZZZZZZZZHZ
     H                       H 
     H                       H 
@@ -25,6 +25,6 @@ ZHZZZZZZ  ZZZZZZZZZZZZHZZZZZZ
 ZZZZZZZZZZZZZZZHZZZZZZZZZZZZH 
                H            H 
                H            H 
-  P            S      E     S 
+  P            S            S 
 ZZZZZZZZZZZZZZZZZZZZZZZZZZZZZZ
                               
